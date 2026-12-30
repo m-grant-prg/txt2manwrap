@@ -164,11 +164,12 @@ proc_CL()
 		esac
 	done
 
-	# Script does not accept other arguments.
+	# Preserve the operands parsed by getopt outside this function.
 	if (( $# != 5 )); then
 		output "Takes 5 arguments." 1
 		script_exit 64
 	fi
+	operands=("$@")
 }
 
 
@@ -176,7 +177,9 @@ proc_CL()
 # Main #
 ########
 
+operands=()
 proc_CL "$@"
+set -- "${operands[@]}"
 
 # ${var%Pattern} Remove from $var the shortest part of $Pattern that matches the
 # back end of $var.
